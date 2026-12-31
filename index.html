@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cosmic Art</title>
-<meta name="claude:search" content="Cosmic Art is a browser drawing app with a home gallery of your sketches. Start a new sketch by choosing an exact pixel size named for where it will go: a plain landscape drawing canvas (2048 × 1536), YouTube Short (1080 × 1920), YouTube thumbnail, YouTube channel banner with its safe area, YouTube profile picture with a circle guide, Instagram post and portrait, TikTok and Stories, X header, desktop and phone wallpaper, A4 print, or any custom width and height in pixels. Scroll to zoom in and out around the pointer, hold Space or the middle mouse button and drag to move around, and use the zoom bar for fit and actual size. The app has a light theme with black text. New sketches start on a white canvas, and the size can be changed while drawing. Draw with a pressure-aware brush, eraser, fill bucket, colour picker, text tool and a shape maker. Import pictures (PNG, JPG, GIF, WebP) with the Add picture button, drag and drop, or paste; each lands on its own layer as an object. Shapes are objects too, so pictures and shapes can be clicked and selected again later to move, resize, rotate, flip, duplicate or delete them while staying sharp. A select tool lifts part of a layer or a picture so you can move, nudge, duplicate, flip, resize with corner handles (hold Alt to resize from the centre) or exact pixel sizes, rotate with a rotate handle, or delete it, with optional snapping to a grid whose size you can change, plus pink centring guides that snap pictures and shapes to the canvas centre and edges or in line with other objects (hold Alt to move freely). Lines can be steadied with a smooth, rope or super stabilizer (super combines rope and smooth with separate sliders), drawings use layers with blend modes, and Z and X undo and redo. Similar to a simple paint or sketch app. A bar across the top sets the fill colour, outline colour and outline width, and has Group, Ungroup, Forward, Backward, Front, Back, Copy, Paste, Delete, Flip and To pixels. Several objects can be selected together with Shift-click or a box. Circle, Rectangle and Line have their own tools, a Reshape tool drags the points and curves of shapes and lines (hold Ctrl while dragging to make a smooth, concave dip), the Fill tool recolours shapes, and text stays editable. Draw Assist turns roughly drawn circles, squares, rectangles and ellipses into clean shapes, and selected shapes have their own fill colour, outline colour, outline width and opacity, and selected pictures have an opacity slider. Hold the right mouse button and drag to move around the canvas. A Line tool (L) draws straight lines or arrows, with Shift to snap the angle.">
+<meta name="claude:search" content="Cosmic Art is a browser drawing app with a home gallery of your sketches. Start a new sketch by choosing an exact pixel size named for where it will go: a plain landscape drawing canvas (2048 × 1536), YouTube Short (1080 × 1920), YouTube thumbnail, YouTube channel banner with its safe area, YouTube profile picture with a circle guide, Instagram post and portrait, TikTok and Stories, X header, desktop and phone wallpaper, A4 print, or any custom width and height in pixels. Scroll to zoom in and out around the pointer, hold Space or the middle mouse button and drag to move around, and use the zoom bar for fit and actual size. The app has a light theme with black text. New sketches start on a white canvas, and the size can be changed while drawing. Draw with a pressure-aware brush, eraser, fill bucket, colour picker, text tool and a shape maker. Import pictures (PNG, JPG, GIF, WebP) with the Add picture button, drag and drop, or paste; each lands on its own layer as an object. Shapes are objects too, so pictures and shapes can be clicked and selected again later to move, resize, rotate, flip, duplicate or delete them while staying sharp. A select tool lifts part of a layer or a picture so you can move, nudge, duplicate, flip, resize with corner handles (hold Alt to resize from the centre) or exact pixel sizes, rotate with a rotate handle, or delete it, with optional snapping to a grid whose size you can change, plus pink centring guides that snap pictures and shapes to the canvas centre and edges or in line with other objects (hold Alt to move freely). Lines can be steadied with a smooth, rope or super stabilizer (super combines rope and smooth with separate sliders), drawings use layers with blend modes, and Z and X undo and redo. Similar to a simple paint or sketch app. A bar across the top sets the fill colour, outline colour and outline width, and has Group, Ungroup, Forward, Backward, Front, Back, Copy, Paste, Delete, Flip and To pixels. Clicking with Select picks whatever is under the pointer, brush strokes included. Several objects can be selected together with Shift-click or a box. Circle, Rectangle and Line have their own tools, a Reshape tool drags the points and curves of shapes and lines (hold Ctrl while dragging to make a smooth, concave dip), the Fill tool recolours shapes, and text stays editable. Draw Assist turns roughly drawn circles, squares, rectangles and ellipses into clean shapes, and selected shapes have their own fill colour, outline colour, outline width and opacity, and selected pictures have an opacity slider. Hold the right mouse button and drag to move around the canvas. A Line tool (L) draws straight lines or arrows, with Shift to snap the angle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Caveat:wght@400;700&family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Pacifico&display=swap" rel="stylesheet">
@@ -304,7 +304,7 @@ header.top .acts{margin-left:auto}
   </section>
   <section id="selSec" hidden>
     <h2>Selection</h2>
-    <p class="hint" style="margin:-4px 0 10px">Click an object to select it. Shift-click or drag a box around several to select them together. To select pixels, pick a painted layer first, then drag a box.</p>
+    <p class="hint" style="margin:-4px 0 10px">Click anything to select it, brush strokes too. Strokes that touch on the same layer count as one. Shift-click or drag a box around several objects to select them together. To select part of a painting, pick its layer first, then drag a box.</p>
     <div class="g2"><button class="btn" id="sall">Select all</button><button class="btn" id="sdup">Duplicate</button><button class="btn" id="snone" style="grid-column:1/-1">Deselect</button></div>
     <div class="sub"><h2>Transform</h2><span>Object, selection or whole layer</span></div>
     <div class="g2"><button class="btn" id="rotl" title="Rotate left 90° (Shift+R)">Rotate left</button><button class="btn" id="rotr" title="Rotate right 90° (R)">Rotate right</button></div>
@@ -494,7 +494,10 @@ const selBox=()=>flt?{x:flt.x,y:flt.y,w:flt.c.width,h:flt.c.height}:sel;
 const snapPt=p=>{if(!S.snap)return p;const g=S.gridSize;return{x:Math.round(p.x/g)*g,y:Math.round(p.y/g)*g}};
 function layerCanvas(l){if(!flt||l!==AL())return l.c;const c=copy(l.c);c.getContext('2d').drawImage(flt.c,flt.x,flt.y);return c}
 function renderFloat(){lx.clearRect(0,0,docW,docH);if(flt){lx.drawImage(flt.c,flt.x,flt.y);live.style.opacity=AL().opacity/100}}
-function region(){const c=document.createElement('canvas');c.width=sel.w;c.height=sel.h;c.getContext('2d').drawImage(AL().c,sel.x,sel.y,sel.w,sel.h,0,0,sel.w,sel.h);return c}
+/* sel.mask marks which pixels inside the box belong to a clicked stroke; without it the whole box is selected */
+function region(){const c=document.createElement('canvas'),x=c.getContext('2d');c.width=sel.w;c.height=sel.h;x.drawImage(AL().c,sel.x,sel.y,sel.w,sel.h,0,0,sel.w,sel.h);if(sel.mask){x.globalCompositeOperation='destination-in';x.drawImage(sel.mask,0,0)}return c}
+function cutSel(){const x=AL().x;if(!sel.mask){x.clearRect(sel.x,sel.y,sel.w,sel.h);return}x.save();x.globalCompositeOperation='destination-out';x.drawImage(sel.mask,sel.x,sel.y);x.restore()}
+function solid(c){const m=copy(c),x=m.getContext('2d'),i=x.getImageData(0,0,m.width,m.height),a=i.data;for(let j=3;j<a.length;j+=4)a[j]=a[j]?255:0;x.putImageData(i,0,0);return m}
 /* the floating piece keeps its untouched source plus a size and angle, so repeated resizing and rotating stays sharp */
 const rot=(x,y,a)=>({x:x*Math.cos(a)-y*Math.sin(a),y:x*Math.sin(a)+y*Math.cos(a)});
 const normAng=a=>{a%=2*Math.PI;if(a>Math.PI)a-=2*Math.PI;if(a<=-Math.PI)a+=2*Math.PI;return Math.abs(a)<1e-9?0:a};
@@ -521,11 +524,11 @@ function inBox(d){const b=tbox();if(!b)return false;const p=rot(d.x-b.cx,d.y-b.c
 function handleCursor(h){if(h.rot)return 'grab';const b=tbox(),deg=(Math.atan2(h.y-b.cy,h.x-b.cx)*180/Math.PI+360+22.5)%180;return ['ew-resize','nwse-resize','ns-resize','nesw-resize'][Math.floor(deg/45)]}
 function lift(){
   if(flt||!sel||sel.w<1||sel.h<1)return false;
-  pushUndo();pixelize();const c=region();AL().x.clearRect(sel.x,sel.y,sel.w,sel.h);touch(AL());mkFloat(c,sel.x,sel.y);return true;
+  pushUndo();pixelize();const c=region(),pc=!!sel.mask;cutSel();touch(AL());mkFloat(c,sel.x,sel.y);flt.piece=pc;return true;
 }
 function drop(){
   commitText();if(!flt)return;const L=AL();L.x.drawImage(flt.c,flt.x,flt.y);
-  sel={x:flt.x,y:flt.y,w:flt.c.width,h:flt.c.height};flt=null;renderFloat();touch(L);save();req();
+  sel={x:flt.x,y:flt.y,w:flt.c.width,h:flt.c.height,mask:flt.piece?solid(flt.c):null};flt=null;renderFloat();touch(L);save();req();
 }
 function deselect(){drop();sel=null;unpick();req()}
 function selAll(){if(S.tool!=='select')setTool('select');drop();const all=layers.filter(l=>l.obj&&l.visible);if(AL().obj&&all.length){pickAll(all);return}unpick();sel={x:0,y:0,w:docW,h:docH};req()}
@@ -536,13 +539,13 @@ function delSel(){
     const i=layers.indexOf(T[0]);pushUndo();layers=layers.filter(l=>!T.includes(l));if(!layers.length)layers=[newLayer('Layer 1')];
     active=Math.max(0,Math.min(i-1,layers.length-1));unpick();mount();save();req();return;
   }
-  if(flt){flt=null;renderFloat()}else if(sel){pushUndo();AL().x.clearRect(sel.x,sel.y,sel.w,sel.h)}else return;
+  if(flt){flt=null;renderFloat()}else if(sel){pushUndo();cutSel()}else return;
   sel=null;touch(AL());save();req();
 }
 function dupSel(){
   if(picked().length){placeItems(itemsOf(picked()).map(k=>({...k,name:(k.name+' copy').slice(0,40)})),dupOff());return}
   if(!selBox()||!AL().visible)return;drop();pushUndo();
-  mkFloat(region(),sel.x+dupOff(),sel.y+dupOff());save();req();
+  const pc=!!sel.mask;mkFloat(region(),sel.x+dupOff(),sel.y+dupOff());flt.piece=pc;save();req();
 }
 function nudge(dx,dy,big){
   const st=S.snap?S.gridSize:big?10:1;
@@ -824,6 +827,43 @@ function hitObject(d,boxOnly){
   return null;
 }
 function selectObj(l){drop();sel=null;unpick();osel=l;const i=layers.indexOf(l);if(i!==active){active=i;mount()}req()}
+/* the painted stroke under the point: every pixel of that layer joined to it. Paint that spans the whole canvas counts as background */
+function pieceAt(l,d){
+  const W=docW,H=docH,r=Math.max(2,Math.round(5/sheetK())),px=Math.floor(d.x),py=Math.floor(d.y),qx=Math.max(0,px-r),qy=Math.max(0,py-r),qw=Math.min(W,px+r+1)-qx,qh=Math.min(H,py+r+1)-qy;
+  if(qw<1||qh<1)return null;
+  const q=l.x.getImageData(qx,qy,qw,qh).data;let bd=1e9,sx=0,sy=0;
+  for(let j=0;j<qh;j++)for(let i=0;i<qw;i++)if(q[(j*qw+i)*4+3]>8){const v=Math.hypot(qx+i-px,qy+j-py);if(v<bd){bd=v;sx=qx+i;sy=qy+j}}
+  if(bd===1e9)return null;
+  const a=l.x.getImageData(0,0,W,H).data,seen=new Uint8Array(W*H),st=[sx,sy];let x0=W,y0=H,x1=-1,y1=-1;const ok=k=>!seen[k]&&a[k*4+3]>0;
+  while(st.length){
+    const y=st.pop(),x=st.pop(),row=y*W;if(!ok(row+x))continue;let L=x,R=x;while(L>0&&ok(row+L-1))L--;while(R<W-1&&ok(row+R+1))R++;
+    seen.fill(1,row+L,row+R+1);x0=Math.min(x0,L);x1=Math.max(x1,R);y0=Math.min(y0,y);y1=Math.max(y1,y);
+    for(const ny of [y-1,y+1]){if(ny<0||ny>=H)continue;let run=false;for(let i=Math.max(0,L-1),e=Math.min(W-1,R+1);i<=e;i++){const o=ok(ny*W+i);if(o&&!run)st.push(i,ny);run=o}}
+  }
+  if(!x0&&!y0&&x1===W-1&&y1===H-1)return null;
+  const w=x1-x0+1,h=y1-y0+1,m=document.createElement('canvas');m.width=w;m.height=h;const mx=m.getContext('2d'),im=mx.createImageData(w,h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(seen[(y+y0)*W+x+x0])im.data[(y*w+x)*4+3]=255;mx.putImageData(im,0,0);
+  return{x:x0,y:y0,w,h,mask:m};
+}
+function inkNear(c,x,y,r){const x0=Math.max(0,Math.floor(x)-r),y0=Math.max(0,Math.floor(y)-r),w=Math.min(c.width,Math.floor(x)+r+1)-x0,h=Math.min(c.height,Math.floor(y)+r+1)-y0;if(w<1||h<1)return false;const a=c.getContext('2d').getImageData(x0,y0,w,h).data;for(let j=3;j<a.length;j+=4)if(a[j]>8)return true;return false}
+/* what a click with Select lands on: the topmost thing that shows there, object or painted stroke. With loose, the empty middle of an unfilled shape or the gaps in text count too */
+function hitItem(d,loose){
+  const r=Math.max(2,Math.round(5/sheetK()));
+  if(inDoc(d))for(let i=layers.length-1;i>=0;i--){const l=layers[i];if(!l.visible||!inkNear(l.c,d.x,d.y,r))continue;if(l.obj)return{l};const pc=pieceAt(l,d);if(pc)return{l,pc}}
+  else{const l=hitObject(d);if(l)return{l}}
+  if(loose)for(let i=layers.length-1;i>=0;i--){
+    const l=layers[i],o=l.obj;if(!o||!l.visible)continue;const p=toL(o,d);if(Math.abs(p.x)>o.w/2||Math.abs(p.y)>o.h/2)continue;
+    if(o.kind==='text')return{l};
+    if(o.kind==='shape'&&!isLine(o)){const N=nodesOf(o),t=new Path2D();traceNodes(t,scalePts(N.pts,o.w,o.h),false);if(hx.isPointInPath(t,p.x,p.y))return{l}}
+  }
+  return null;
+}
+function selectItem(it,d){
+  if(it.l.obj){selectObj(it.l);return}
+  const had=!!flt;drop();unpick();sel=had?pieceAt(it.l,d):it.pc;const i=layers.indexOf(it.l);if(i!==active){active=i;mount()}req();
+}
+/* is the point on the pixels that are selected now? a dragged box counts as a whole */
+function onSel(d){const r=Math.max(2,Math.round(5/sheetK()));if(flt)return flt.piece?inkNear(flt.c,d.x-flt.x,d.y-flt.y,r):inBox(d);return !!sel&&(sel.mask?inkNear(sel.mask,d.x-sel.x,d.y-sel.y,r):inBox(d))}
 /* painting never goes into an object: brush and text get a fresh layer above it */
 function paintSpot(){
   const L=AL();if(!L.obj)return;unpick();
@@ -1243,7 +1283,7 @@ stage.addEventListener('pointerdown',e=>{
   if(drawing||pan||!ready||(e.pointerType==='mouse'&&e.button!==0)||e.target.id==='tedit')return;
   const c=P(e),d=toDoc(c),L=AL();hover=c;
   if(S.tool==='picker'){if(inDoc(d))pick(d.x,d.y);return}
-  if(!L.visible&&(S.tool==='brush'||S.tool==='eraser'||(S.tool==='select'&&!picked().length&&!hitObject(d)))){note(`"${L.name}" is hidden. Show it in Layers to draw on it.`);return}
+  if(!L.visible&&(S.tool==='brush'||S.tool==='eraser'||(S.tool==='select'&&!picked().length&&!hitItem(d,true)))){note(`"${L.name}" is hidden. Show it in Layers to draw on it.`);return}
   if(S.tool==='text'){if(e.target.id==='tedit')return;e.preventDefault();if(tx)commitText();else if(inDoc(d))openText(d);return}
   if(S.tool==='fill'){if(inDoc(d))fillAt(d);return}
   e.preventDefault();stage.setPointerCapture(e.pointerId);pid=e.pointerId;note('');
@@ -1262,14 +1302,15 @@ stage.addEventListener('pointerdown',e=>{
       if(inM(d)){const b=mbox(),rk=redo;pushUndo();sdrag={mode:'multi',rk,sx:d.x,sy:d.y,b,at:msel.map(l=>[l.obj.cx,l.obj.cy])};req();return}
       unpick();
     }
-    /* clicking a picture or shape selects it; clicking empty space lets go */
-    if(!h&&!inBox(d)){const o=hitObject(d);if(o)selectObj(o);else unpick()}
+    /* clicking anything selects it, even inside the box of what is selected now; clicking empty space lets go */
+    if(!h&&!onSel(d)){const near=inBox(d),it=hitItem(d,!near);if(it){if(it.l!==osel)selectItem(it,d)}else if(!near)unpick()}
     if(osel){
       const f=osel.obj,rk=redo;pushUndo();sdrag={obj:true,rk,was:[f.cx,f.cy,f.w,f.h,f.ang].join()};
       if(!h)Object.assign(sdrag,{mode:'move',sx:d.x,sy:d.y,ox:f.cx,oy:f.cy});
       else if(h.rot){Object.assign(sdrag,{mode:'rot',a0:Math.atan2(d.y-f.cy,d.x-f.cx),ang0:f.ang});stage.style.cursor='grabbing'}
       else{const A=rot(-h.hx*f.w/2,-h.hy*f.h/2,f.ang);Object.assign(sdrag,{mode:'size',hx:h.hx,hy:h.hy,w0:f.w,h0:f.h,ax:f.cx+A.x,ay:f.cy+A.y,cx0:f.cx,cy0:f.cy})}
     }
+    else if(!h&&!flt&&inBox(d))sdrag={mode:'arm',s:d};/* cut the pixels loose only once they are really dragged */
     else if(h||inBox(d)){
       lift();if(!flt){drawing=false;pid=null;return}const f=flt;
       if(!h)sdrag={mode:'move',sx:d.x,sy:d.y,ox:f.x,oy:f.y};
@@ -1293,6 +1334,10 @@ stage.addEventListener('pointermove',e=>{
   if(drawing&&e.pointerId===pid){
     if(sdrag){
       const d=toDoc(hover);
+      if(sdrag.mode==='arm'){
+        const s=sdrag.s;if(Math.hypot(d.x-s.x,d.y-s.y)*sheetK()<3||!lift())return;
+        sdrag={mode:'move',sx:s.x,sy:s.y,ox:flt.x,oy:flt.y};
+      }
       if(sdrag.mode==='multi'){
         const b=sdrag.b,p=moveSnap(b.cx+d.x-sdrag.sx,b.cy+d.y-sdrag.sy,b.w/2,b.h/2,msel,e.altKey);sdrag.ed=p.x!==b.cx||p.y!==b.cy;
         msel.forEach((l,i)=>{l.obj.cx=sdrag.at[i][0]+p.x-b.cx;l.obj.cy=sdrag.at[i][1]+p.y-b.cy;renderObj(l)});req();return;
@@ -1334,7 +1379,10 @@ function end(e){
   if(pan&&e.pointerId===pan.id){pan=null;restCursor();return}
   if(!drawing||e.pointerId!==pid)return;
   if(sdrag){
+    /* a plain click inside a group of selected things, or inside a dragged box, picks the one thing under it */
+    const one=(sdrag.mode==='multi'&&!sdrag.ed&&!e.shiftKey)||(sdrag.mode==='arm'&&sel&&!sel.mask)?toDoc(P(e)):null;
     if(sdrag.mode==='multi'||sdrag.mode==='node'){if(sdrag.ed)save();else{undo.pop();redo=sdrag.rk;btns()}}
+    else if(sdrag.mode==='arm');
     else if(sdrag.obj){const f=osel&&osel.obj;if(!f||[f.cx,f.cy,f.w,f.h,f.ang].join()===sdrag.was){undo.pop();redo=sdrag.rk;btns()}else save()}
     else{
       if(sdrag.mode==='new'&&sel&&(sel.w<2||sel.h<2))sel=null;
@@ -1346,7 +1394,7 @@ function end(e){
       if((sdrag.mode==='size'||sdrag.mode==='rot')&&flt)bake();
       if(sdrag.mode!=='new')save();
     }
-    sdrag=null;guides=null;drawing=false;pid=null;req();return;
+    sdrag=null;guides=null;drawing=false;pid=null;if(one){const it=hitItem(one,true);if(it)selectItem(it,one)}req();return;
   }
   if(sh){
     sh.b=snapPt(toDoc(P(e)));sh.shift=e.shiftKey;sh.alt=e.altKey;
